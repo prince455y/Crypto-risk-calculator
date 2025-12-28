@@ -1,0 +1,1 @@
+data:text/html,<h2>Crypto Risk Calculator</h2>Capital:<input id=c value=50><br>Risk%:<input id=r value=2><br>SL%:<input id=s><br>Leverage:<input id=l value=5><br><button onclick="o.innerHTML='Position Size: '+((c.value*r.value/100)/(s.value/100)).toFixed(2)+' USDT<br>Margin: '+(((c.value*r.value/100)/(s.value/100))/l.value).toFixed(2)">Calc</button><p id=o>
