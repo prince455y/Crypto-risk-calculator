@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto Risk Calculator</title>
+</head>
+<body style="font-family:Arial;padding:20px">
+
+<h2>Crypto 2% Risk Calculator</h2>
+
+Capital (USDT)<br>
+<input id="cap" value="50"><br><br>
+
+Risk %<br>
+<input id="risk" value="2"><br><br>
+
+Stop Loss %<br>
+<input id="sl" placeholder="0.678"><br><br>
+
+Leverage<br>
+<input id="lev" value="5"><br><br>
+
+<button onclick="calc()">Calculate</button>
+
+<p id="out"></p>
+
+<script>
+function calc(){
+  let c = Number(cap.value);
+  let r = Number(risk.value);
+  let s = Number(sl.value);
+  let l = Number(lev.value);
+
+  if(s<=0){
+    out.innerHTML = "Enter valid SL %";
+    return;
+  }
+
+  let riskAmt = c*r/100;
+  let pos = riskAmt/(s/100);
+  let margin = pos/l;
+
+  out.innerHTML =
+   "Risk Amount: "+riskAmt.toFixed(2)+" USDT<br>"+
+   "Position Size: "+pos.toFixed(2)+" USDT<br>"+
+   "Margin: "+margin.toFixed(2)+" USDT";
+}
+</script>
+
+</body>
+</html>
